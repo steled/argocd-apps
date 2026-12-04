@@ -188,6 +188,8 @@
         "argocd-transcrypt-plugin-image"
       ],
       "groupName": "argocd",
+      "separateMajorMinor": false,
+      "separateMinorPatch": false,
       "automerge": false
     },
     {
