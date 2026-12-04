@@ -81,7 +81,7 @@ longhorn:
   version: "1.13.0"
   backupCleanupImage:
     # renovate: datasource=docker depName=longhorn-backup-cleanup-image packageName=alpine/k8s
-    version: "1.37.2"
+    version: "1.37.3"
 
 minio:
   # renovate: datasource=helm depName=minio-chart packageName=minio registryUrl=https://charts.min.io/
