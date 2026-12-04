@@ -7,10 +7,10 @@ spec:
 
 argocd:
   # renovate: datasource=helm depName=argo-cd-chart packageName=argo-cd registryUrl=https://argoproj.github.io/argo-helm
-  version: "10.20.0"
+  version: "10.20.4"
   transcryptPlugin:
     # renovate: datasource=docker depName=argocd-transcrypt-plugin-image packageName=ghcr.io/steled/argocd-transcrypt-plugin
-    version: "v3.6.3-transcrypt-v1.3.0"
+    version: "v3.6.4-transcrypt-v1.4.0"
 
 argocdApps:
   # renovate: datasource=helm depName=argocd-apps-chart packageName=argocd-apps registryUrl=https://argoproj.github.io/argo-helm
