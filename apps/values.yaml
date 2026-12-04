@@ -30,7 +30,7 @@ fritzboxCloudflareDyndns:
 
 homepage:
   # renovate: datasource=docker depName=homepage-chart packageName=ghcr.io/m0nsterrr/helm-charts/homepage
-  version: "5.10.0"
+  version: "5.11.2"
 
 immich:
   postgresql:
