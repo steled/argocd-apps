@@ -100,7 +100,7 @@ sealedSecrets:
 
 sealedSecretsWeb:
   # renovate: datasource=github-tags depName=sealed-secrets-web-chart packageName=bakito/sealed-secrets-web
-  version: "3.3.2"
+  version: "3.3.3"
 
 shoppingList:
   # renovate: datasource=github-tags depName=shopping-list-chart packageName=steled/shopping-list
