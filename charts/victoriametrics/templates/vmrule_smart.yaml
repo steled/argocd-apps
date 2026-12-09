@@ -1,0 +1,91 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: vmrule-alerting-smart
+spec:
+  groups:
+    - name: smart.rules
+      rules:
+        - alert: SmartExporterDown
+          annotations:
+            summary: smartctl-exporter is not running on all nodes
+            description: The smartctl-exporter DaemonSet has pods that are not ready, so some disks are not monitored. Check `kubectl -n smartctl-exporter get pods -o wide`.
+          expr: kube_daemonset_status_number_ready{namespace="smartctl-exporter"} < kube_daemonset_status_desired_number_scheduled{namespace="smartctl-exporter"}
+          for: 15m
+          labels:
+            severity: warning
+        - alert: SmartDeviceFailing
+          annotations:
+            summary: SMART health check failed for {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}}
+            description: The overall SMART health status of {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} is not PASSED. Replace the disk.
+          expr: smartctl_device_smart_status == 0
+          for: 5m
+          labels:
+            severity: critical
+        - alert: SmartNvmeCriticalWarning
+          annotations:
+            summary: NVMe critical warning on {{`{{ $labels.node }}`}} ({{`{{ $labels.device }}`}})
+            description: The NVMe critical warning bitmask of {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} is {{`{{ $value }}`}}
+              (spare below threshold, temperature, reliability degraded, read-only or volatile memory backup failed).
+          expr: smartctl_device_critical_warning != 0
+          for: 5m
+          labels:
+            severity: critical
+        - alert: SmartNvmeSpareLow
+          annotations:
+            summary: NVMe available spare is at its threshold on {{`{{ $labels.node }}`}} ({{`{{ $labels.device }}`}})
+            description: The available spare capacity of {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} is {{`{{ $value }}`}} %, at or below the drive's threshold.
+          expr: smartctl_device_available_spare <= smartctl_device_available_spare_threshold
+          for: 15m
+          labels:
+            severity: critical
+        - alert: SmartNvmeMediaErrors
+          annotations:
+            summary: NVMe media errors increased on {{`{{ $labels.node }}`}} ({{`{{ $labels.device }}`}})
+            description: Drive {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} logged {{`{{ $value }}`}} new media and data integrity errors within 24 hours.
+          expr: increase(smartctl_device_media_errors[1d]) > 0
+          labels:
+            severity: warning
+        - alert: SmartNvmeWear
+          annotations:
+            summary: NVMe wear on {{`{{ $labels.node }}`}} ({{`{{ $labels.device }}`}}) is {{`{{ $value }}`}} %
+            description: The drive {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} has used {{`{{ $value }}`}} % of its rated endurance. Plan a replacement.
+          expr: smartctl_device_percentage_used > 80
+          for: 1h
+          labels:
+            severity: warning
+        - alert: SmartSataWear
+          # attribute 169 is vendor specific (Transcend / Silicon Motion, checked on the Futro SSDs), other SATA models need their own rule
+          annotations:
+            summary: SSD life on {{`{{ $labels.node }}`}} ({{`{{ $labels.device }}`}}) is down to {{`{{ $value }}`}} %
+            description: The attribute Remaining_Lifetime_Perc of {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} is {{`{{ $value }}`}} %. Plan a replacement.
+          expr: smartctl_device_attribute{attribute_name="Remaining_Lifetime_Perc", attribute_value_type="raw"} < 30
+          for: 1h
+          labels:
+            severity: warning
+        - alert: SmartSataErrorsIncreasing
+          annotations:
+            summary: SSD error counter {{`{{ $labels.attribute_name }}`}} increased on {{`{{ $labels.node }}`}} ({{`{{ $labels.device }}`}})
+            description: The raw value of {{`{{ $labels.attribute_name }}`}} on {{`{{ $labels.node }}`}} rose by {{`{{ $value }}`}} within 24 hours.
+          expr: increase(smartctl_device_attribute{attribute_name=~"Reallocated_Sector_Ct|Reallocated_Event_Count|Uncorrectable_Error_Cnt|Program_Fail_Cnt_Total|Erase_Fail_Count_Total", attribute_value_type="raw"}[1d]) > 0
+          labels:
+            severity: warning
+        - alert: SmartWearEndWithin90Days
+          annotations:
+            summary: Drive {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} reaches its rated endurance within 90 days at the current wear rate
+            description: Linear extrapolation of the last 21 days of wear. Steps are coarse (1 % each), so check the trend in Grafana before acting.
+          expr: |
+            predict_linear(smartctl_device_percentage_used[21d], 90 * 86400) > 100
+            or
+            predict_linear(smartctl_device_attribute{attribute_name="Remaining_Lifetime_Perc", attribute_value_type="raw"}[21d], 90 * 86400) < 0
+          for: 6h
+          labels:
+            severity: warning
+        - alert: SmartDeviceHot
+          annotations:
+            summary: Drive {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} is at {{`{{ $value }}`}} °C
+            description: The drive temperature of {{`{{ $labels.device }}`}} on {{`{{ $labels.node }}`}} has been above 70 °C for 15 minutes.
+          expr: smartctl_device_temperature{temperature_type="current"} > 70
+          for: 15m
+          labels:
+            severity: warning
