@@ -22,6 +22,10 @@ spec:
           # the chart's RoleBinding only references a PodSecurityPolicy ClusterRole, which no longer exists
           rbac:
             create: false
+          # Longhorn volumes show up as IET VIRTUAL-DISK sdX devices and are not drives worth monitoring;
+          # only the OS disk (sda on SATA nodes, nvme0 on OptiPlex nodes) is scraped
+          extraArgs:
+            smartctl.device-include: ^(sda|nvme[0-9]+)$
           resources:
             requests:
               cpu: 10m
