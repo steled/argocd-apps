@@ -52,7 +52,7 @@ jdownloader2:
       version: "3.15.3-alpine3.24"
   image:
     # renovate: datasource=docker depName=jdownloader2-image packageName=jlesage/jdownloader-2
-    version: "v26.11.2"
+    version: "v26.12.1"
   # renovate: datasource=helm depName=jdownloader2-chart packageName=jdownloader2 registryUrl=https://pmoscode-helm.github.io/jdownloader2/
   version: "1.13.0"
 
