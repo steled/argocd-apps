@@ -262,9 +262,6 @@ kubelet:
 
 prometheus-node-exporter:
   fullnameOverride: prometheus-node-exporter
-  # since prometheus-node-exporter chart 6.0.0 the filesystem collector
-  # defaults live in defaultArgs and extraArgs is appended to them, so only
-  # add our own flags here (node-exporter refuses a flag given twice)
   extraArgs:
     - --collector.textfile.directory=/run/prometheus
   sidecarVolumeMount:
