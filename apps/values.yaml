@@ -123,7 +123,7 @@ victoriametrics:
       # renovate: datasource=docker depName=metricsProxy-image packageName=haproxy
       version: "3.5.0-alpine"
   # renovate: datasource=helm depName=victoriametrics-chart packageName=victoria-metrics-k8s-stack registryUrl=https://victoriametrics.github.io/helm-charts
-  version: "0.99.1"
+  version: "0.100.2"
 
 victoriametricsOperator:
   # renovate: datasource=helm depName=victoriametrics-operator-chart packageName=victoria-metrics-operator registryUrl=https://victoriametrics.github.io/helm-charts
