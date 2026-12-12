@@ -18,6 +18,11 @@ spec:
       targetRevision: {{ .Values.longhornShepherd.version }}
       helm:
         releaseName: longhorn-shepherd
+        parameters:
+          - name: "metrics.vmServiceScrape.enabled"
+            value: "true"
+          - name: "metrics.vmRule.enabled"
+            value: "true"
   revisionHistoryLimit: 3
   syncPolicy:
     automated:
