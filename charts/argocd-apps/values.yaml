@@ -32,6 +32,7 @@ projects:
       - oci://ghcr.io/steled/outline-chart/outline
       - oci://ghcr.io/steled/charts/shopping-list
       - oci://ghcr.io/steled/charts/budget-book
+      - oci://ghcr.io/steled/charts/longhorn-shepherd
       - https://intel.github.io/helm-charts/
       - https://kubernetes-sigs.github.io/node-feature-discovery/charts
       - https://argoproj.github.io/argo-helm
@@ -59,6 +60,8 @@ projects:
         kind: GpuDevicePlugin
       - group: nfd.k8s-sigs.io
         kind: NodeFeatureRule
+      - group: shepherd.steled.github.io
+        kind: ReplicaBalancePolicy
 applications:
   root-app:
     namespace: argocd
