@@ -19,6 +19,8 @@ spec:
       helm:
         releaseName: longhorn-shepherd
         parameters:
+          - name: "policy.dryRun"
+            value: "false"
           - name: "metrics.vmServiceScrape.enabled"
             value: "true"
           - name: "metrics.vmRule.enabled"
