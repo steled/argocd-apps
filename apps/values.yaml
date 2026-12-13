@@ -89,7 +89,7 @@ longhorn:
 
 longhornShepherd:
   # renovate: datasource=github-tags depName=longhorn-shepherd-chart packageName=steled/longhorn-shepherd
-  version: "0.3.0"
+  version: "0.4.1"
 
 minio:
   # renovate: datasource=helm depName=minio-chart packageName=minio registryUrl=https://charts.min.io/
