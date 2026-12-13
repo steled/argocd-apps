@@ -21,6 +21,8 @@ spec:
         parameters:
           - name: "policy.dryRun"
             value: "false"
+          - name: "policy.maintenance.enabled"
+            value: "true"
           - name: "metrics.vmServiceScrape.enabled"
             value: "true"
           - name: "metrics.vmRule.enabled"
