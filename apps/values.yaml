@@ -85,7 +85,7 @@ longhorn:
   version: "1.13.0"
   backupCleanupImage:
     # renovate: datasource=docker depName=longhorn-backup-cleanup-image packageName=alpine/k8s
-    version: "1.37.3"
+    version: "1.37.4"
 
 longhornShepherd:
   # renovate: datasource=github-tags depName=longhorn-shepherd-chart packageName=steled/longhorn-shepherd
