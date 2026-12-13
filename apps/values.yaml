@@ -117,7 +117,7 @@ shoppingList:
 sftpServer:
   image:
     # renovate: datasource=docker depName=sftp-server-image packageName=atmoz/sftp
-    version: "alpine@sha256:30f6580882b37548d7a2ebc852aa632c623565e5badf2a3dace243e1008a7290"
+    version: "alpine@sha256:aed47fc2e3d85a488e3e1c369d896572fc8e4a5d95424e9b07f4f909df3fb0f6"
   # renovate: datasource=github-tags depName=sftp-server-chart packageName=sj14/helm-charts
   version: "0.8.1"
 
