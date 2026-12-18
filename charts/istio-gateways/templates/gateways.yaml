@@ -6,9 +6,6 @@ metadata:
   name: {{ $name }}
   annotations:
     argocd.argoproj.io/sync-options: Delete=false
-    # Workaround for istio/istio#61940: on K8s 1.36 istiod fails to write this annotation
-    # itself (via /status) and then never renders the gateway Deployment.
-    gateway.istio.io/controller-version: "5"
 spec:
   gatewayClassName: istio
   addresses:
