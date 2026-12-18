@@ -112,7 +112,7 @@ sealedSecretsWeb:
 
 shoppingList:
   # renovate: datasource=github-tags depName=shopping-list-chart packageName=steled/shopping-list
-  version: "0.7.5"
+  version: "0.7.6"
 
 sftpServer:
   image:
