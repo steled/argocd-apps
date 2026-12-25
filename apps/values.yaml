@@ -43,7 +43,7 @@ immich:
     # renovate: datasource=github-tags depName=immich-image packageName=immich-app/immich
     version: "v4.0.0"
   # renovate: datasource=github-tags depName=immich-chart packageName=immich-app/immich-charts
-  version: "0.13.4"
+  version: "0.14.0"
 
 jdownloader2:
   captchaNotifier:
