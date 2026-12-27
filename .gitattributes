@@ -1,2 +1,3 @@
+* text=auto eol=lf
 #pattern  filter=crypt diff=crypt merge=crypt
 values-private.yaml filter=crypt diff=crypt merge=crypt
